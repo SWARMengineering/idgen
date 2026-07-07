@@ -1,0 +1,27 @@
+name: Lint
+
+on:
+  pull_request:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate YAML
+        run: |
+          find . -type f \( -name "*.yml" -o -name "*.yaml" \) \
+            -not -path "./.git/*" \
+            -print0 | xargs -0 -r ruby -e "require 'yaml'; ARGV.each { |f| YAML.load_file(f); puts \"OK #{f}\" }"
+
+      - name: Validate JSON
+        run: |
+          find . -type f -name "*.json" \
+            -not -path "./.git/*" \
+            -print0 | xargs -0 -r -n 1 python3 -m json.tool > /dev/null
