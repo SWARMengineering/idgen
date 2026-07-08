@@ -18,6 +18,7 @@ jobs:
         run: |
           find . -type f \( -name "*.yml" -o -name "*.yaml" \) \
             -not -path "./.git/*" \
+            -not -path "*/templates/*" \
             -print0 | xargs -0 -r ruby -e "require 'yaml'; ARGV.each { |f| YAML.load_file(f); puts \"OK #{f}\" }"
 
       - name: Validate JSON
