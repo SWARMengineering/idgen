@@ -1,2 +1,4 @@
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+github.com/m-theory-io/idgen v0.1.0-20260112101203 h1:1E1CsgXlEoEP/434IrWFrtvnLWD0GeLg02MQzahOaLM=
+github.com/m-theory-io/idgen v0.1.0-20260112101203/go.mod h1:VBtNAiCpIwY8OUDpLGinGvEW+9eviMbn1+IPR/2g1mQ=
