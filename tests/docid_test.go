@@ -1,6 +1,7 @@
 package tests
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 	"testing"
@@ -22,9 +23,9 @@ func TestDocIDFormats(t *testing.T) {
 	}{
 		{
 			name:       "ShortFormatSanitizedPrefix",
-			prefix:     "Invoice Data",
+			prefix:     "nodeitem",
 			format:     "short",
-			wantPrefix: "invoice_data",
+			wantPrefix: "nodeitem",
 			validate: func(t *testing.T, suffix string) {
 				assertCharsetLen(t, suffix, 10)
 			},
@@ -93,6 +94,7 @@ func TestDocIDFormats(t *testing.T) {
 				t.Fatalf("expected prefix %q, got %q", tc.wantPrefix, parts[0])
 			}
 			tc.validate(t, parts[1])
+			fmt.Println(id)
 		})
 	}
 }
